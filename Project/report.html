@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายงาน - ระบบพรีออเดอร์</title>
+    <link rel="stylesheet" href="report.css">
+</head>
+<body>
+<div class="header">
+    <div class="logo">
+         <h1>รายงาน</h1>
+    </div>
+    <div class="search-bar">
+        <input type="text" placeholder="ค้นหาสินค้า" id="search-input"/>
+        <button id="search-button">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E" alt="ค้นหา"/>
+        </button>
+    </div>
+</div>
+
+<div class="content-area fade-in">
+    <h2>รายงาน</h2>
+    <hr>
+    <h3>รายงานสรุปรวม</h3>
+    <div class="summary-grid">
+        <div class="summary-box">
+            ยอดขายรวม
+            <div class="summary-value">฿125,430</div>
+        </div>
+        <div class="summary-box">
+            จำนวนคำสั่งซื้อ
+            <div class="summary-value">342</div>
+        </div>
+        <div class="summary-box">
+            จำนวนลูกค้าใหม่
+            <div class="summary-value">89</div>
+        </div>
+        <div class="summary-box">
+            สินค้าขายดี
+            <div class="summary-value">156 รายการ</div>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-box">
+            <h4>ยอดขายขายเดือน </h4>
+            <canvas id="lineChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h4>สินค้าขายดี Top 5</h4>
+            <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h4>สัดส่วนยอดขายตามหมวดหมู่</h4>
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+    
+    
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จัดการรีวิว - ระบบพรีออเดอร์</title>
+    <link rel="stylesheet" href="review.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <div class="header-left">
+                <h1> จัดการรีวิวร้านค้า</h1>
+                <p>ดูและตอบกลับรีวิวจากลูกค้า</p>
+            </div>
+            <div class="header-right">
+                <div class="admin-profile">
+                    <div class="admin-profile-icon">🥷🏻</div>
+                    <span>ผู้ดูแลร้าน</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="avgRating">0</div>
+                    <div class="stat-label">คะแนนเฉลี่ย</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="totalReviews">0</div>
+                    <div class="stat-label">รีวิวทั้งหมด</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="pendingReviews">0</div>
+                    <div class="stat-label">รอตอบกลับ</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📸</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="mediaCount">0</div>
+                    <div class="stat-label">มีรูป/วิดีโอ</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rating-breakdown">
+            <h3>การกระจายคะแนน</h3>
+            <div class="rating-bars" id="ratingBars"></div>
+        </div>
+
+        <div class="admin-controls">
+            <div class="filters">
+                <select id="ratingFilter" class="filter-select">
+                    <option value="">ทุกคะแนน</option>
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                </select>
+                
+                <select id="statusFilter" class="filter-select">
+                    <option value="">ทุกสถานะ</option>
+                    <option value="pending">รอตอบกลับ</option>
+                    <option value="replied">ตอบกลับแล้ว</option>
+                </select>
+
+                <select id="mediaFilter" class="filter-select">
+                    <option value="">ทุกประเภท</option>
+                    <option value="with-media">มีรูป/วิดีโอ</option>
+                    <option value="no-media">ไม่มีรูป/วิดีโอ</option>
+                </select>
+                
+                <input type="date" id="dateFilter" class="filter-input">
+                
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 ค้นหาในรีวิว...">
+                
+                <button id="resetFilters" class="btn-secondary">รีเซ็ต</button>
+            </div>
+            
+            <div class="export-actions">
+                <button id="exportBtn" class="btn-primary">📊 ส่งออกรายงาน</button>
+            </div>
+        </div>
+
+        <div class="reviews-container">
+            <div id="reviewsList" class="reviews-list"></div>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <div id="replyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ตอบกลับรีวิว</h3>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="original-review" id="originalReview"></div>
+                <div class="reply-form">
+                    <label>ข้อความตอบกลับ:</label>
+                    <textarea id="replyText" placeholder="เขียนข้อความตอบกลับที่เป็นมิตรและเป็นมืออาชีพ..." rows="4"></textarea>
+                    <div class="reply-actions">
+                        <button id="sendReply" class="btn-primary">ส่งตอบกลับ</button>
+                        <button onclick="closeModal()" class="btn-secondary">ยกเลิก</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mediaModal" class="media-modal">
+        <div class="media-modal-content">
+            <button class="media-close" onclick="closeMediaModal()">&times;</button>
+            <div id="mediaContent"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+        <button onclick="closeNotification()" style="background: none; border: none; font-size: 20px; cursor: pointer;">&times;</button>
+    </div>
+        <script src="review.js"></script>
+</body>
+</html>

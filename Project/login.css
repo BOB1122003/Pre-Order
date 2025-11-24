@@ -1,0 +1,141 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #D6A99D 0%, #764ba2 100%);
+  font-family: sans-serif;
+}
+/* เพิ่มส่วนนี้เข้าไปใน login.css */
+.header {
+  position: absolute; /* กำหนดตำแหน่งสัมบูรณ์ */
+  top: 10%; /* ปรับให้อยู่เหนือกล่อง login/register เล็กน้อย */
+  left: 50%; /* เลื่อนไปกึ่งกลางแนวนอน */
+  transform: translateX(-50%); /* ดึงกลับ 50% ของความกว้างตัวเอง เพื่อให้กึ่งกลางจริง */
+  z-index: 10; /* ให้ข้อความอยู่ด้านบนสุด */
+  color: #fff; /* เปลี่ยนสีข้อความให้มองเห็นบนพื้นหลังไล่ระดับ */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* เพิ่มเงาให้ดูชัดขึ้น */
+}
+
+/* คุณอาจต้องการจัดข้อความใน h1 ให้กึ่งกลางด้วย */
+.header h1 {
+    text-align: center; 
+}
+
+.wrapper {
+  position: relative;
+  width: 570px;
+  height: 550px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #fee0e0;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.wrapper .form-box {
+  position: absolute;
+  /* top: 0%; */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 50%;
+  height: 100%;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: .7s ease;
+  align-items: center;
+}
+
+.form-box h2 {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.form-box input {
+  margin: 25px 0;
+  padding: 10px;
+  width: 100%;
+  border-radius: 10px;
+  
+}
+
+.form-box button {
+  padding: 10px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+ 
+}
+
+.form-box.register {
+  left: 100%;
+  opacity: 0;
+}
+
+.wrapper.active .form-box.login {
+  left: -100%;
+  opacity: 0;
+}
+
+.wrapper.active .form-box.register {
+  left: 50%;
+  opacity: 1;
+}
+
+/* เพิ่มสไตล์สำหรับปุ่ม Google Login */
+.divider {
+  text-align: center;
+  margin: 15px 0;
+  color: #555;
+}
+
+.google-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px;
+  background-color: #ffffff;
+  color: #444;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.google-login-btn:hover {
+  background-color: #f8f8f8;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-radius: 30px;
+}
+
+.google-login-btn img {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border-radius: 30px;
+}
+
+#loginForm {
+  display: block; /* เริ่มต้นโชว์ login */
+}
+
+/* เมื่อ wrapper.active ให้โชว์ Register */
+.wrapper.active #loginForm {
+  display: none;
+}
+.wrapper.active #registerForm {
+  display: flex;
+}

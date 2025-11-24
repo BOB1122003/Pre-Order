@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คืนสินค้า - ร้านค้าออนไลน์</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+   <link rel="stylesheet" href="return-customer.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-undo-alt"></i> คืนสินค้า</h1>
+            <p>ส่งคำขอคืนสินค้าและติดตามสถานะได้ง่ายๆ</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('new-return')">
+                <i class="fas fa-plus-circle"></i>
+                ส่งคำขอคืนสินค้า
+            </button>
+            <button class="nav-tab" onclick="showSection('track-return')">
+                <i class="fas fa-search"></i>
+                ติดตามสถานะ
+            </button>
+            <button class="nav-tab" onclick="showSection('return-history')">
+                <i class="fas fa-history"></i>
+                ประวัติการคืนสินค้า
+            </button>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="success-message">
+            <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+            <h3>ส่งคำขอสำเร็จ!</h3>
+            <p>เราจะตรวจสอบและติดต่อกลับภายใน 24 ชั่วโมง</p>
+        </div>
+
+        <!-- New Return Section -->
+        <div class="content-section active" id="new-return">
+            <div class="card">
+                <h2 style="margin-bottom: 25px; color: #333;">
+                    <i class="fas fa-plus-circle" style="color: #667eea;"></i>
+                    ส่งคำขอคืนสินค้า
+                </h2>
+                
+                <form id="return-form">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                        <div class="form-group">
+                            <label class="form-label">หมายเลขคำสั่งซื้อ *</label>
+                            <input type="text" class="form-input" id="order-number" placeholder="ORD-2024-xxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ชื่อสินค้าที่ต้องการคืน *</label>
+                            <input type="text" class="form-input" id="product-name" placeholder="ระบุชื่อสินค้า" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                        <div class="form-group">
+                            <label class="form-label">เหตุผลในการคืนสินค้า *</label>
+                            <select class="form-select" id="return-reason" required>
+                                <option value="">เลือกเหตุผล</option>
+                                <option value="defective">สินค้าชำรุด/เสียหาย</option>
+                                <option value="wrong-item">ได้รับสินค้าผิด</option>
+                                <option value="not-as-described">ไม่ตรงตามคำอธิบาย</option>
+                                <option value="size-issue">ขนาดไม่เหมาะสม</option>
+                                <option value="change-mind">เปลี่ยนใจ</option>
+                                <option value="other">อื่นๆ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ประเภทการคืนสินค้า *</label>
+                            <select class="form-select" id="return-type" required>
+                                <option value="">เลือกประเภท</option>
+                                <option value="refund">คืนเงิน</option>
+                                <option value="exchange">แลกเปลี่ยนสินค้า</option>
+                                <option value="repair">ซ่อมแซม</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">รายละเอียดเพิ่มเติม</label>
+                        <textarea class="form-textarea" id="return-description" placeholder="อธิบายปัญหาหรือข้อมูลเพิ่มเติม..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">อัปโหลดรูปภาพหลักฐาน</label>
+                        <div class="file-upload-area" id="upload-area">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</div>
+                            <div class="upload-hint">รองรับ JPG, PNG (ขนาดไม่เกิน 5MB ต่อไฟล์)</div>
+                            <input type="file" class="file-input" id="image-input" multiple accept="image/*">
+                        </div>
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            ส่งคำขอคืนสินค้า
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Track Return Section -->
+        <div class="content-section" id="track-return">
+            <div class="card">
+                <h2 style="margin-bottom: 25px; color: #333;">
+                    <i class="fas fa-search" style="color: #667eea;"></i>
+                    ติดตามสถานะการคืนสินค้า
+                </h2>
+                
+                <div class="form-group">
+                    <label class="form-label">รหัสคำขอคืนสินค้า</label>
+                    <div style="display: flex; gap: 15px;">
+                        <input type="text" class="form-input" id="tracking-code" placeholder="RET-2024-xxxxx" style="flex: 1;">
+                        <button class="btn btn-primary" onclick="trackReturn()">
+                            <i class="fas fa-search"></i>
+                            ค้นหา
+                        </button>
+                    </div>
+                </div>
+
+                <div id="tracking-result" style="display: none; margin-top: 30px;">
+                    <div class="card" style="background: rgba(102, 126, 234, 0.05); border-left: 5px solid #667eea;">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">สถานะการคืนสินค้า</h3>
+                        
+                        <div class="progress-steps" id="progress-steps">
+                            <div class="step completed" title="ส่งคำขอ">1</div>
+                            <div class="step current" title="กำลังตรวจสอบ">2</div>
+                            <div class="step" title="อนุมัติ">3</div>
+                            <div class="step" title="เสร็จสิ้น">4</div>
+                        </div>
+
+                        <div id="tracking-details">
+                            <!-- Tracking details will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Return History Section -->
+        <div class="content-section" id="return-history">
+            <div class="card">
+                <h2 style="margin-bottom: 25px; color: #333;">
+                    <i class="fas fa-history" style="color: #667eea;"></i>
+                    ประวัติการคืนสินค้า
+                </h2>
+
+                <div id="history-list">
+                    <!-- History items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">รายละเอียดการคืนสินค้า</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+        <script src="return-customer.js"></script>
+</body>
+</html>

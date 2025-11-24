@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบแจ้งเตือน - Preorder Management</title>
+    <link rel="stylesheet" href="Notification.css">
+</head>
+<body>
+    <div class="container">
+        <div class="main-panel">
+            <div class="header">
+                <h1>🔔 ระบบแจ้งเตือน</h1>
+                <div class="notification-counter">
+                    <span id="notificationCount">4</span> การแจ้งเตือนใหม่
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('templates')">📋 เทมเพลต</button>
+                <button class="tab" onclick="switchTab('compose')">✍️ สร้างแจ้งเตือน</button>
+                <button class="tab" onclick="switchTab('email-preview')">📧 ตัวอย่าง Email</button>
+                
+                <button class="tab" onclick="switchTab('settings')">⚙️ ตั้งค่า</button>
+            </div>
+
+            <div id="templates-tab" class="tab-content active">
+                <div class="notification-templates">
+                    <div class="template-card new-order" onclick="selectTemplate('new-order')">
+                        <span class="template-icon">🛒</span>
+                        <h3 class="template-title">ออเดอร์ใหม่</h3>
+                        <p class="template-desc">แจ้งเตือนเมื่อลูกค้าทำการสั่งซื้อสินค้าใหม่ รวมรายละเอียดออเดอร์และข้อมูลการชำระเงิน</p>
+                        <div class="template-actions">
+                            <button class="btn btn-primary">ใช้เทมเพลต</button>
+                        </div>
+                    </div>
+                    <div class="template-card order-cancel" onclick="selectTemplate('order-cancel')">
+                        <span class="template-icon">❌</span>
+                        <h3 class="template-title">ยกเลิกออเดอร์</h3>
+                        <p class="template-desc">แจ้งเตือนเมื่อลูกค้ายกเลิกออเดอร์ พร้อมข้อมูลการคืนเงิน</p>
+                        <div class="template-actions">
+                            <button class="btn btn-primary">ใช้เทมเพลต</button>
+                        </div>
+                    </div>
+                    <div class="template-card stock-arrival" onclick="selectTemplate('stock-arrival')">
+                        <span class="template-icon">📦</span>
+                        <h3 class="template-title">สินค้าเข้าไทย</h3>
+                        <p class="template-desc">แจ้งเตือนเมื่อสินค้าพรีออเดอร์เดินทางมาถึงประเทศไทยแล้ว</p>
+                        <div class="template-actions">
+                            <button class="btn btn-primary">ใช้เทมเพลต</button>
+                        </div>
+                    </div>
+                    <div class="template-card tracking-update" onclick="selectTemplate('tracking-update')">
+                        <span class="template-icon">🚚</span>
+                        <h3 class="template-title">เลขพัสดุ</h3>
+                        <p class="template-desc">แจ้งเลขติดตามพัสดุให้กับลูกค้าเมื่อสินค้าถูกจัดส่ง</p>
+                        <div class="template-actions">
+                            <button class="btn btn-primary">ใช้เทมเพลต</button>
+                        </div>
+                    </div>
+                    <div class="template-card preorder-failed" onclick="selectTemplate('preorder-failed')">
+                        <span class="template-icon">😔</span>
+                        <h3 class="template-title">พรีออเดอร์ไม่สำเร็จ</h3>
+                        <p class="template-desc">แจ้งเตือนขอโทษลูกค้าเมื่อพรีออเดอร์ไม่ถึงเป้าหมาย พร้อมโค้ดส่วนลด</p>
+                        <div class="template-actions">
+                            <button class="btn btn-primary">ใช้เทมเพลต</button>
+                        </div>
+                    </div>
+                    <div class="template-card cancel-reminder" onclick="selectTemplate('cancel-reminder')">
+                        <span class="template-icon">⏰</span>
+                        <h3 class="template-title">เตือนยกเลิกออเดอร์</h3>
+                        <p class="template-desc">แจ้งเตือนลูกค้าก่อนหมดเขตยกเลิกออเดอร์</p>
+                        <div class="template-actions">
+                            <button class="btn btn-primary">ใช้เทมเพลต</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="compose-tab" class="tab-content">
+                <div class="notification-form">
+                    <h3 style="color: #2c3e50; margin-bottom: 20px;">สร้างการแจ้งเตือนใหม่</h3>
+                    <div class="form-group">
+                        <label class="form-label">ประเภทการแจ้งเตือน</label>
+                        <select class="form-select" id="notificationType">
+                            <option value="new-order">ออเดอร์ใหม่</option>
+                            <option value="order-cancel">ยกเลิกออเดอร์</option>
+                            <option value="stock-arrival">สินค้าเข้าไทย</option>
+                            <option value="tracking-update">แจ้งเลขพัสดุ</option>
+                            <option value="preorder-failed">พรีออเดอร์ไม่สำเร็จ</option>
+                            <option value="cancel-reminder">เตือนยกเลิกออเดอร์</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ผู้รับ</label>
+                        <input type="text" class="form-input" placeholder="อีเมลลูกค้า" id="recipient">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">หัวข้อ</label>
+                        <input type="text" class="form-input" placeholder="หัวข้อการแจ้งเตือน" id="subject">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ข้อความ</label>
+                        <textarea class="form-textarea" placeholder="เนื้อหาการแจ้งเตือน..." id="message"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ข้อมูลเพิ่มเติม (JSON)</label>
+                        <textarea class="form-textarea" placeholder='{"orderId": "ORD-001"}' id="additionalData"></textarea>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-primary" onclick="sendNotification()">ส่งแจ้งเตือน</button>
+                        <button class="btn btn-secondary" onclick="previewNotification()">ดูตัวอย่าง</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="email-preview-tab" class="tab-content">
+                <div class="email-preview" id="emailPreview">
+                    <p style="color: #6c757d; text-align: center; padding: 40px;">กรุณากรอกข้อมูลและกด "ดูตัวอย่าง"</p>
+                </div>
+            </div>
+
+            <div id="automation-tab" class="tab-content">
+                <div class="settings-panel">
+                    <div class="settings-group">
+                        <div class="settings-title">การตั้งเวลาแจ้งเตือนอัตโนมัติ</div>
+                        <div class="form-group">
+                            <label class="form-label">วันหมดอายุโค้ด (วัน)</label>
+                            <input type="number" class="form-input" value="30" id="discountExpiry" min="7" max="90">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ยอดขั้นต่ำในการใช้โค้ด (บาท)</label>
+                            <input type="number" class="form-input" value="500" id="minimumAmount" min="100" max="5000">
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-primary" onclick="saveAutomationSettings()">บันทึกการตั้งค่า</button>
+                        <button class="btn btn-secondary" onclick="testAutomation()">ทดสอบระบบ</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings-tab" class="tab-content">
+                <div class="settings-panel">
+                    <div class="settings-group">
+                        <div class="settings-title">การแจ้งเตือนอัตโนมัติ</div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="autoNewOrder" checked>
+                                <label for="autoNewOrder">แจ้งเตือนออเดอร์ใหม่อัตโนมัติ</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="autoCancel" checked>
+                                <label for="autoCancel">แจ้งเตือนการยกเลิกออเดอร์อัตโนมัติ</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="autoStock" checked>
+                                <label for="autoStock">แจ้งเตือนสินค้าเข้าไทยอัตโนมัติ</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="autoTracking">
+                                <label for="autoTracking">แจ้งเลขพัสดุอัตโนมัติ</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <div class="settings-title">การส่ง Email</div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emailEnabled" checked>
+                                <label for="emailEnabled">เปิดใช้งานการส่ง Email</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="smsEnabled">
+                                <label for="smsEnabled">เปิดใช้งานการส่ง SMS</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="lineEnabled" checked>
+                                <label for="lineEnabled">เปิดใช้งานการส่ง LINE Notify</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-actions">
+                        <button class="btn btn-primary" onclick="saveSettings()">บันทึกการตั้งค่า</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification-panel">
+            <h3 style="color: #2c3e50; margin-bottom: 20px;">🔔 การแจ้งเตือนล่าสุด</h3>
+            <div class="notification-list" id="notificationList"></div>
+        </div>
+    </div>
+
+    <div id="liveNotification" class="live-notification">
+        <div style="display: flex; align-items: flex-start; gap: 15px;">
+            <div class="notification-icon" id="liveIcon">🛒</div>
+            <div>
+                <div class="notification-title" id="liveTitle">ออเดอร์ใหม่!</div>
+                <div class="notification-message" id="liveMessage">มีออเดอร์ใหม่เข้ามา</div>
+                <div style="font-size: 12px; color: #6c757d; margin-top: 5px;" id="liveTime">เมื่อสักครู่</div>
+            </div>
+        </div>
+    </div>
+<script src="Notification.js"></script>
+</body>
+</html>

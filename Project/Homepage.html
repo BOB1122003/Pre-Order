@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage - ร้านค้า</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Homepage.css"> 
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    
+    <header>
+        <img src="logo.png" alt="Site Logo" class="site-logo"> 
+        <nav class="navbar">
+            <ul>
+                <li><a href="Homepage.html">หน้าแรก</a></li>
+                <li><a href="pagetwo.html">เกี่ยวกับฉัน</a></li>
+                <li><a href="contact.html">ติดต่อ</a></li>
+                <li><a href="logout">ออกจากระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+ 
+
+    <section class="fullscreen-gallery">
+        <img src="gallery-image-1.jpg" alt="Gallery Image 1" class="active"> <img src="gallery-image-2.jpg" alt="Gallery Image 2">
+        <img src="gallery-image-3.jpg" alt="Gallery Image 3">
+    </section>
+
+    <div class="actions-container">
+        <div class="search-container">
+            <ion-icon name="search-outline"></ion-icon>
+            <input type="text" class="search-input" placeholder="ค้นหาสินค้า...">
+        </div>
+        
+            
+        
+    </div>
+<section class="category-section" id="categories">
+        <div class="category-container">
+            <a href="category-detail-1.html" class="category-item">กระเป๋า</a>
+            <a href="category-detail-2.html" class="category-item">นาฬิกา</a>
+            <a href="category-detail-3.html" class="category-item">เครื่องประดับ</a>
+            <a href="category-detail-4.html" class="category-item">รองเท้า</a>
+            <a href="category-detail-5.html" class="category-item">เสื้อผ้า</a>
+            <a href="category-detail-6.html" class="category-item">อุปกรณ์เสริม</a>
+            <a href="category-detail-7.html" class="category-item">ของใช้ในบ้าน</a>
+        </div>
+    </section>
+
+    <section class="product-container" id="products">
+        
+        <a href="product-detail-1.html" class="product-card">
+            <div style="overflow: hidden;">
+                <img src="product-image-1.jpg" alt="ชื่อสินค้า 1" class="product-image"> </div>
+            <div class="product-info">
+                <h3 class="product-title">เปิดพรีกระเป๋าสะพายหนังแท้พรีเมี่ยมดีไซน์หรูหราสำหรับผู้หญิง</h3>
+                <p class="product-brand">แบรนด์ Fashionista Collection จากประเทศอิตาลี</p>
+                <div class="product-footer">
+                    <span class="product-price">1,999 THB</span>
+                    <button class="add-to-cart-btn" aria-label="Add to cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </a>
+
+        <a href="product-detail-2.html" class="product-card">
+            <div style="overflow: hidden;">
+                <img src="product-image-2.jpg" alt="ชื่อสินค้า 2" class="product-image">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">เปิดพรีนาฬิกาข้อมือ Smart Watch รุ่นใหม่ล่าสุดพร้อมฟังก์ชั่นสุขภาพ</h3>
+                <p class="product-brand">แบรนด์ TechNova: Innovation for Life</p>
+                <div class="product-footer">
+                    <span class="product-price">4,500 THB</span>
+                    <button class="add-to-cart-btn" aria-label="Add to cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                    </button>
+                </div>
+            </div>
+        </a>
+        
+        </section>
+
+    <script src="Homepage.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพิ่มสินค้า - ระบบจัดการร้านค้า</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+      <link rel="stylesheet" href="addproduct.css">
+</head>
+<body>
+<div class="header">
+    <div class="header-left">
+        <h1><i class="fas fa-store"></i> เพิ่มสินค้า</h1>
+    </div>
+    <div class="header-right">
+        <div class="user-menu">
+            <div class="user-avatar">A</div>
+            <span>ผู้ดูแล</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="page-header">
+        <h2><i class="fas fa-plus-circle"></i> เพิ่มสินค้าพรีออเดอร์</h2>
+        <p>สร้างสินค้าพรีออเดอร์ กำหนดวันเวลา และจัดการรูปแบบสินค้าต่างๆ</p>
+    </div>
+
+    <div class="form-container">
+        <form id="product-form">
+            
+            <!-- ข้อมูลพื้นฐาน -->
+            <div class="section">
+                <div class="section-header">
+                    <h3><i class="fas fa-info-circle"></i> ข้อมูลพื้นฐานสินค้า</h3>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-name"><i class="fas fa-tag"></i> ชื่อสินค้า <span class="required">*</span></label>
+                    <input type="text" id="product-name" name="productName" placeholder="เช่น ตุ๊กตาจากญี่ปุ่น" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="product-description"><i class="fas fa-align-left"></i> รายละเอียดสินค้า <span class="required">*</span></label>
+                    <textarea id="product-description" name="productDescription" rows="4" placeholder="อธิบายรายละเอียดสินค้า คุณสมบัติ วิธีใช้งาน" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-code"><i class="fas fa-barcode"></i> รหัสสินค้า <span class="required">*</span></label>
+                        <input type="text" id="product-code" name="productCode" placeholder="DOLL-JP-001" required>
+                        <button type="button" id="generate-code" class="btn btn-outline" style="margin-top: 10px;">สร้างอัตโนมัติ</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category"><i class="fas fa-layer-group"></i> หมวดหมู่ <span class="required">*</span></label>
+                        <select id="product-category" name="productCategory" required>
+                            <option value="">เลือกหมวดหมู่</option>
+                            <option value="toys">ของเล่น</option>
+                            <option value="collectibles">ของสะสม</option>
+                            <option value="fashion">แฟชั่น</option>
+                            <option value="Skincare">สกินแคร์</option>
+                            <option value="cosmetics">เครื่องสำอาง</option>
+                            <option value="electronics">อิเล็กทรอนิกส์</option>
+                            <option value="bag">กระเป๋าผ้า</option>
+                            <option value="food">อาหาร</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-price"><i class="fas fa-dollar-sign"></i> ราคาขาย <span class="required">*</span></label>
+                        <input type="number" id="product-price" name="productPrice" placeholder="1500.00" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-weight"><i class="fas fa-weight"></i> น้ำหนักสินค้า (กรัม) <span class="required">*</span></label>
+                        <input type="number" id="product-weight" name="productWeight" placeholder="500" min="0" step="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-width"><i class="fas fa-arrows-alt-h"></i> ความกว้าง (ซม.)</label>
+                        <input type="number" id="product-width" name="productWidth" placeholder="20" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-length"><i class="fas fa-arrows-alt-v"></i> ความยาว (ซม.)</label>
+                        <input type="number" id="product-length" name="productLength" placeholder="30" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-height"><i class="fas fa-arrows-alt"></i> ความสูง (ซม.)</label>
+                        <input type="number" id="product-height" name="productHeight" placeholder="10" min="0" step="0.1">
+                    </div>
+                </div>
+
+                <div id="shipping-calculator-container"></div>
+            </div>
+
+            <!-- สถานะและการตั้งค่าพรีออเดอร์ -->
+            <div class="section">
+                <div class="section-header">
+                    <h3><i class="fas fa-clock"></i> การตั้งค่าพรีออเดอร์</h3>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-status"><i class="fas fa-info-circle"></i> สถานะสินค้า <span class="required">*</span></label>
+                    <select id="product-status" name="productStatus" required>
+                        <option value="">เลือกสถานะ</option>
+                        <option value="preorder">พรีออเดอร์</option>
+                        <option value="instock">พร้อมส่ง</option>
+                    </select>
+                </div>
+
+                <div class="preorder-fields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preorder-start"><i class="fas fa-play-circle"></i> วันเริ่มต้นพรีออเดอร์</label>
+                            <input type="datetime-local" id="preorder-start" name="preorderStart">
+                        </div>
+                        <div class="form-group">
+                            <label for="preorder-end"><i class="fas fa-stop-circle"></i> วันสิ้นสุดพรีออเดอร์</label>
+                            <input type="datetime-local" id="preorder-end" name="preorderEnd">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="preorder-limit"><i class="fas fa-list-ol"></i> จำนวนพรีออเดอร์ทั้งหมด</label>
+                            <input type="number" id="preorder-limit" name="preorderLimit" placeholder="100" min="1" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="preorder-deposit-type"><i class="fas fa-percentage"></i> ประเภทมัดจำ</label>
+                            <select id="preorder-deposit-type" name="preorderDepositType">
+                                <option value="half">มัดจำครึ่งหนึ่ง (50%)</option>
+                                <option value="full">ชำระเต็มจำนวน (100%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="deposit-calculator-container"></div>
+                </div>
+            </div>
+
+            <!-- รูปภาพสินค้า -->
+            <div class="section">
+                <div class="section-header">
+                    <h3><i class="fas fa-images"></i> รูปภาพสินค้า</h3>
+                    <p>อัปโหลดรูปภาพสินค้า (สูงสุด 5 รูป)</p>
+                </div>
+                
+                <div class="image-upload-section" onclick="document.getElementById('image-upload').click()">
+                    <button type="button" class="btn btn-outline btn-upload">
+                        <i class="fas fa-cloud-upload-alt"></i> เลือกรูปภาพ
+                    </button>
+                    <input type="file" id="image-upload" accept="image/*" multiple style="display: none;">
+                    <div class="field-hint">รองรับไฟล์ JPG, PNG, GIF ขนาดไม่เกิน 5MB ต่อไฟล์</div>
+                </div>
+
+                <div id="image-preview" class="image-preview"></div>
+            </div>
+
+            <!-- รูปแบบสินค้า -->
+            <div class="section">
+                <div class="section-header">
+                    <h3><i class="fas fa-layer-group"></i> รูปแบบสินค้า</h3>
+                    <p>เพิ่มรูปแบบต่างๆ ของสินค้าเดียวกัน เช่น ตุ๊กตาหลายแบบ</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="switch-label">
+                        <input type="checkbox" id="enable-variants" name="enableVariants">
+                        <span class="switch-slider"></span>
+                        มีรูปแบบสินค้าหลายแบบ
+                    </label>
+                    <div class="field-hint">เปิดใช้หากสินค้ามีหลายรูปแบบ เช่น ตุ๊กตาหลายแบบ เสื้อหลายสี</div>
+                </div>
+
+                <div id="variants-section" class="variants-section">
+                    <div class="variants-header">
+                        <h4><i class="fas fa-plus-circle"></i> จัดการรูปแบบสินค้า</h4>
+                        <button type="button" id="add-variant" class="btn btn-outline">
+                            <i class="fas fa-plus"></i> เพิ่มรูปแบบ
+                        </button>
+                    </div>
+                    
+                    <div id="variants-container"></div>
+                </div>
+            </div>
+
+            <!-- ปุ่มบันทึก -->
+            <div class="form-actions">
+               
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i> บันทึกสินค้า
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="notification" class="notification">
+    <span id="notification-text"></span>
+    <button id="close-notification">&times;</button>
+</div>
+
+ <script src="addproduct.js"></script>
+</body>
+</html>

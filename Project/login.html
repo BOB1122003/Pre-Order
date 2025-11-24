@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Login/Register</title>
+  <link rel="stylesheet" href="login.css">
+  <script src="login.js" defer></script>
+ 
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>เว็บไซต์พรีออเดอร์</h1>
+           
+        </div>
+
+  <div class="wrapper">
+    
+    <div class="form-box login ">
+      <h2>Login</h2>
+    <form action="login.php" method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+           
+  <div class="divider">or</div>
+  <a href="/auth/google" class="google-login-btn">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo">
+    Login with Google
+  </a>
+  
+  <p>ยังไม่มีบัญชี? <a href="#" id="toRegister">สมัครสมาชิก</a></p>
+</div>
+      <!-- <form>
+        <input type="text" placeholder="Username" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+
+           
+      <div class="divider">or</div>
+      <a href="/auth/google" class="google-login-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo">
+        Login with Google
+      </a>
+      
+      <p>ยังไม่มีบัญชี? <a href="#" id="toRegister">สมัครสมาชิก</a></p>
+    </div> -->
+
+    
+    <div class="form-box register ">
+      <h2>Register</h2>
+      <form action="register.php" method="POST">
+  <input type="text" name="username" placeholder="Username" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+  <button type="submit">Register</button>
+</form>
+
+      <!-- <form action="register.php" method="POST">
+        <input type="text" placeholder="Username" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Register</button>
+      </form> -->
+
+
+  <div class="divider">or</div>
+  <a href="/auth/google" class="google-login-btn">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo">
+    Continue with Google
+  </a>
+
+      <p>มีบัญชีแล้ว? <a href="#" id="toLogin">เข้าสู่ระบบ</a></p>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

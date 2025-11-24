@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตรวจสอบการชำระเงิน - Admin Panel</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> ตรวจสอบการชำระเงิน</h1>
+            <div style="color: #6c757d; font-size: 14px;">
+                อัปเดตล่าสุด: <span id="lastUpdate"></span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card pending">
+                <h3 id="pendingCount">12</h3>
+                <p>รอตรวจสอบ</p>
+            </div>
+            <div class="stat-card approved">
+                <h3 id="approvedCount">45</h3>
+                <p>อนุมัติแล้ว</p>
+            </div>
+            <div class="stat-card rejected">
+                <h3 id="rejectedCount">3</h3>
+                <p>ปฏิเสธ</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalAmount">฿125,400</h3>
+                <p>ยอดรวมทั้งหมด</p>
+            </div>
+        </div>
+
+        <div class="filters">
+            <input type="text" class="search-input" placeholder="🔍 ค้นหาด้วยหมายเลขคำสั่งซื้อ หรือชื่อลูกค้า..." id="searchInput">
+            <select class="filter-select" id="statusFilter">
+                <option value="all">สถานะทั้งหมด</option>
+                <option value="pending">รอตรวจสอบ</option>
+                <option value="approved">อนุมัติแล้ว</option>
+                <option value="rejected">ปฏิเสธ</option>
+            </select>
+            <select class="filter-select" id="dateFilter">
+                <option value="all">วันที่ทั้งหมด</option>
+                <option value="today">วันนี้</option>
+                <option value="yesterday">เมื่อวาน</option>
+                <option value="week">7 วันที่ผ่านมา</option>
+                <option value="month">30 วันที่ผ่านมา</option>
+            </select>
+        </div>
+
+        <div class="payments-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>หมายเลขคำสั่งซื้อ</th>
+                        <th>ลูกค้า</th>
+                        <th>จำนวนเงิน</th>
+                        <th>วันที่ชำระ</th>
+                        <th>สถานะ</th>
+                        <th>การจัดการ</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentsTableBody">
+                    <!-- ข้อมูลจะถูกเพิ่มด้วย JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับดูรายละเอียด -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>รายละเอียดการชำระเงิน</h2>
+            <div class="payment-details">
+                <div class="detail-item">
+                    <div class="detail-label">หมายเลขคำสั่งซื้อ</div>
+                    <div class="detail-value" id="modalOrderId"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">ลูกค้า</div>
+                    <div class="detail-value" id="modalCustomer"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">จำนวนเงิน</div>
+                    <div class="detail-value" id="modalAmount"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">วันที่ชำระ</div>
+                    <div class="detail-value" id="modalDate"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">ธนาคาร</div>
+                    <div class="detail-value" id="modalBank"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">เลขที่อ้างอิง</div>
+                    <div class="detail-value" id="modalRef"></div>
+                </div>
+                <div class="slip-preview">
+                    <div class="detail-label">หลักฐานการชำระเงิน</div>
+                    <img id="modalSlipImage" class="slip-image" src="" alt="หลักฐานการชำระเงิน">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>

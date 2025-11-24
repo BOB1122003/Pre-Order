@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติการสั่งพรีออเดอร์</title>
+     <link rel="stylesheet" href="back.css">
+
+</head>
+<body>
+     <div class="container">
+        <div class="header">
+            <h1> ประวัติการสั่งพรีออเดอร์</h1>
+            <div class="customer-info">
+                <div class="customer-avatar">S</div>
+                <div class="customer-details">
+                    <h3>สมชาย ใจดี</h3>
+                    <p>📧 somchai@email.com | 📱 081-234-5678</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <label>สถานะ:</label>
+            <select id="statusFilter" onchange="filterOrders()">
+                <option value="all">ทั้งหมด</option>
+                <option value="pending">รอยืนยัน</option>
+                <option value="confirmed">ยืนยันแล้ว</option>
+                <option value="shipped">จัดส่งแล้ว</option>
+                <option value="delivered">ได้รับแล้ว</option>
+                <option value="cancelled">ยกเลิก</option>
+            </select>
+
+            <label>ค้นหา:</label>
+            <input type="text" id="searchInput" placeholder="เลขที่คำสั่งซื้อหรือชื่อสินค้า" oninput="filterOrders()">
+        </div>
+
+        <div class="orders-grid" id="ordersGrid"></div>
+    </div>
+
+    <script src="back.js"></script>
+
+
+</body>
+</html>

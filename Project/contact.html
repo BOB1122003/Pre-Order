@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <link rel="stylesheet" href="contact.css"> 
+</head>
+<body>
+
+    <header>
+        <img src="logo.png" alt="Site Logo" class="site-logo"> 
+        <nav class="navbar">
+            <ul>
+                <li><a href="Homepage.html">หน้าแรก</a></li>
+                <li><a href="pagetwo.html">เกี่ยวกับฉัน</a></li>
+                <li><a href="contact.html">ติดต่อ</a></li>
+                 <li><a href="logout">ออกจากระบบ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="profile-page-container">
+        <div class="profile">
+            <h2>YANISA CHOCKCHAI</h2>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-button" onclick="openTab(event, 'paid-orders')">รายการที่ชำระเงินแล้ว</button>
+                <button class="tab-button" onclick="openTab(event, 'unpaid-orders')">รายการที่ยังไม่ชำระเงิน</button>
+            </div>
+
+            <div id="paid-orders" class="tab-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>การชำระเงิน</th>
+                            <th>ที่อยู่สำหรับจัดส่ง</th>
+                            <th>เบอร์โทร</th>
+                            <th>ระหว่างขนส่ง</th>
+                            <th>มัดจำ</th>
+                            <th>วันที่จ่ายเงิน/เวลา</th>
+                            <th>หลักฐานการชำระเงิน</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ชำระเงินแล้ว</td>
+                            <td>เอามาจากProfile.php</td>
+                            <td>เอามาจากProfile.php</td>
+                            <td>กำลังขนส่ง</td>
+                            <td>จ่ายแล้ว</td>
+                            <td>ทำฟอร์ม</td>
+                            <td>ไฟล์รูป</td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="unpaid-orders" class="tab-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>การชำระเงิน</th>
+                            <th>ที่อยู่สำหรับจัดส่ง</th>
+                            <th>เบอร์โทร</th>
+                            <th>ระหว่างขนส่ง</th>
+                            <th>มัดจำ</th>
+                            <th>วันที่จ่ายเงิน/เวลา</th>
+                            <th>หลักฐานการชำระเงิน</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ยังไม่ชำระเงิน</td>
+                            <td>รอการยืนยัน</td>
+                            <td>รอการยืนยัน</td>
+                            <td>รอกำหนดการ</td>
+                            <td>ยังไม่จ่าย</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="contact.js"></script>
+
+</body>
+</html>

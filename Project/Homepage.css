@@ -1,0 +1,433 @@
+body {
+    font-family: 'Kanit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffeef8 0%, #fff5f9 50%, #ffe8f3 100%);
+    min-height: 100vh;
+}
+
+/* =================================== */
+/* ===== ส่วนของ Header ===== */
+/* =================================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #e07bdd 0%, #6191ea 100%);
+    padding: 1.2rem 3rem;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.site-logo {
+    width: 70px;
+    height: auto;
+    filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.site-logo:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.navbar ul {
+    list-style-type: none;
+    display: flex;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 0.6rem 1.2rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, #ffd700, #ffed4e);
+    border-radius: 2px;
+    transition: transform 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #ffd700;
+}
+
+.navbar a:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* =================================== */
+/* ===== แถบรูปภาพเลื่อน ===== */
+/* =================================== */
+
+.fullscreen-gallery {
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 6px 30px rgba(249, 239, 239, 0.1);
+}
+
+.fullscreen-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: linear-gradient(135deg, #f6eeee 0%, #fffcfc 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.fullscreen-gallery img.active {
+    opacity: 1;
+}
+
+/* =================================== */
+/* ===== ส่วนค้นหาและตะกร้า ===== */
+/* =================================== */
+
+.actions-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    gap: 25px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.1);
+}
+
+.search-container:focus-within {
+    border-color: #ab77e6;
+    box-shadow: 0 6px 25px rgba(255, 105, 180, 0.2);
+    transform: translateY(-2px);
+}
+
+.search-container ion-icon {
+    font-size: 1.4em;
+    color: #d788af;
+    margin-right: 12px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 1.05em;
+    color: #333;
+}
+
+.search-input::placeholder {
+    color: #aaa;
+}
+
+.add-to {
+    background: linear-gradient(135deg, #45c4a2 0%, #3aaa8f 100%);
+    color: #ffffff;
+    border: none;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    font-size: 1.6em;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(69, 196, 162, 0.3);
+}
+
+.add-to:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 6px 25px rgba(69, 196, 162, 0.4);
+}
+/* =================================== */
+/* ===== ส่วนหมวดหมู่สินค้า ===== */
+/* =================================== */
+
+.category-section {
+    padding: 0px 20px 50px; /* ลด padding ด้านบนเพื่อให้อยู่ใกล้ส่วนค้นหามากขึ้น */
+    text-align: center;
+}
+
+.category-container {
+    display: flex; /* เปิดใช้งาน Flexbox */
+    justify-content: center; /* จัดให้อยู่ตรงกลางแนวนอน */
+    flex-wrap: wrap; /* ให้รายการขึ้นบรรทัดใหม่เมื่อหน้าจอแคบ */
+    gap: 15px; /* ระยะห่างระหว่างรายการหมวดหมู่ */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.category-item {
+    text-decoration: none;
+    color: #444;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 500;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    white-space: nowrap; /* ป้องกันไม่ให้ข้อความในปุ่มขึ้นบรรทัดใหม่ */
+}
+
+.category-item:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, #9685f4, #cd7ef4);
+    border-color: #ededed;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+}
+
+/* =================================== */
+/* ===== Responsive (ปรับปรุง) ===== */
+/* =================================== */
+
+@media (max-width: 768px) {
+    /* ... CSS เดิม ... */
+    
+    .actions-container {
+        padding: 30px 15px;
+    }
+    
+    /* เพิ่มการปรับขนาดข้อความสำหรับหน้าจอขนาดเล็ก */
+    .category-item {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+}
+
+/* =================================== */
+/* ===== ส่วนแสดงผลสินค้า ===== */
+/* =================================== */
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 35px;
+    padding: 40px 60px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff69b4, #ff1493, #ff69b4);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(255, 105, 180, 0.2);
+}
+
+.product-card:hover::before {
+    opacity: 1;
+}
+
+.product-image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #ffeef8, #fff5f9);
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.product-title {
+    overflow: hidden;
+    /* text-overflow ไม่จำเป็นแล้วเมื่อใช้ line-clamp */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 2; /* <-- เปลี่ยนเป็นเวอร์ชันไม่มี -webkit- */
+
+    /* บรรทัดสำรองสำหรับเบราว์เซอร์เก่ามากๆ */
+    -webkit-line-clamp: 2; 
+}
+/* .product-title {
+    font-size: 1.15em;
+    font-weight: 600;
+    color: #2d2d2d;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    min-height: 50px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+} */
+.product-brand {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    min-height: 45px;
+    overflow: hidden;
+    /* text-overflow: ellipsis; <-- เอาออกได้ เพราะ line-clamp จัดการให้แล้ว */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 2; /* <-- เพิ่มบรรทัดนี้ (เวอร์ชันมาตรฐาน) */
+    -webkit-line-clamp: 2; /* <-- คงบรรทัดนี้ไว้เพื่อเบราว์เซอร์เก่า */
+}
+/* .product-brand {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    min-height: 45px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+} */
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.product-price {
+    font-size: 1.3em;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.add-to-cart-btn {
+    background: linear-gradient(135deg, #eaf6f4, #d4f0ea);
+    color: #45c4a2;
+    border: 2px solid #45c4a2;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 1.3em;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: linear-gradient(135deg, #45c4a2, #3aaa8f);
+    color: #ffffff;
+    transform: scale(1.15) rotate(15deg);
+    box-shadow: 0 4px 15px rgba(69, 196, 162, 0.4);
+}
+
+/* =================================== */
+/* ===== Responsive ===== */
+/* =================================== */
+
+@media (max-width: 1200px) {
+    .product-container {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        padding: 30px 40px 60px;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 1rem 1.5rem;
+    }
+    
+    .navbar ul {
+        gap: 20px;
+    }
+    
+    .navbar a {
+        font-size: 16px;
+    }
+    
+    .product-container {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .actions-container {
+        padding: 30px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-container {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    
+    .product-image {
+        height: 180px;
+    }
+    
+    .product-title {
+        font-size: 1em;
+    }
+}

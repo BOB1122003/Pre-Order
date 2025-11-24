@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านค้า - รายการสั่งซื้อ</title>
+    <link rel="stylesheet" href="Orderlist.css">
+</head>
+<body>
+      <div class="container">
+        <div class="header">
+            <h1>ตารางข้อมูลลูกค้าพรีออเดอร์</h1>
+            <p>ข้อมูลครบถ้วนพร้อมสถานะการชำระเงิน</p>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot dot-paid"></div>
+                <span>ชำระเต็มจำนวนแล้ว</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot dot-partial"></div>
+                <span>ชำระบางส่วน</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot dot-pending"></div>
+                <span>รอชำระเงิน</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ค้นหาชื่อลูกค้า, เบอร์โทร, หรือเลขออเดอร์...">
+            </div>
+            <div class="buttons">
+                <button class="btn btn-success" onclick="exportToExcel()">📊 ส่งออก Excel</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์</button>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table id="customerTable">
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>ชื่อลูกค้า</th>
+                        <th>ข้อมูลติดต่อ</th>
+                        <th>รายละเอียดออเดอร์</th>
+                        <th>การชำระเงิน</th>
+                        <th>สถานะ</th>
+                        <th>ที่อยู่จัดส่ง</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ลูกค้าคนที่ 1 -->
+                    <tr>
+                        <td>1</td>
+                        <td class="customer-cell">
+                            สมใจ ดีใจ
+                            <span class="customer-id">CUST001</span>
+                        </td>
+                        <td>
+                            <div class="contact-info">
+                                <span class="contact-item">📞 081-234-5678</span>
+                                <span class="contact-item">📧 somjai@email.com</span>
+                                <span class="contact-item">💬 @somjai123</span>
+                            </div>
+                        </td>
+                        <td class="order-cell">
+                            <div class="order-number">PO001</div>
+                            <div class="product-name">ตุ๊กตาจากญี่ปุ่น - Limited Edition</div>
+                            <div><span class="variant-badge">แบบ A - คุโรมิ 🐰</span></div>
+                            <div style="margin-top: 8px;">
+                                จำนวน: <strong>2 ชิ้น</strong><br>
+                                ราคา: <strong>฿1,200/ชิ้น</strong><br>
+                                วันที่: 5 ต.ค. 2024
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <div class="price-row">
+                                <span class="price-label">ประเภท:</span>
+                                <span class="price-value">มัดจำ 50%</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">ชำระแล้ว:</span>
+                                <span class="price-value">฿1,200</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">คงเหลือ:</span>
+                                <span class="price-value">฿1,200</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span class="price-label">รวม:</span>
+                                <span class="price-value">฿2,400</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-partial"> ชำระ 50%</span>
+                        </td>
+                        <td class="address-cell">
+                            <div class="address-name">สมใจ ดีใจ</div>
+                            123 ถนนสุขุมวิท แขวงคลองตัน<br>
+                            เขตวัฒนา กรุงเทพฯ 10110<br>
+                            โทร: 081-234-5678
+                        </td>
+                    </tr>
+
+                    <!-- ลูกค้าคนที่ 2 -->
+                    <tr>
+                        <td>2</td>
+                        <td class="customer-cell">
+                            สมศรี รักดี
+                            <span class="customer-id">CUST002</span>
+                        </td>
+                        <td>
+                            <div class="contact-info">
+                                <span class="contact-item">📞 082-345-6789</span>
+                                <span class="contact-item">📧 somsri@email.com</span>
+                                <span class="contact-item">💬 @somsri456</span>
+                            </div>
+                        </td>
+                        <td class="order-cell">
+                            <div class="order-number">PO002</div>
+                            <div class="product-name">ตุ๊กตาจากญี่ปุ่น - Limited Edition</div>
+                            <div><span class="variant-badge">แบบ C - ฮารุจิ 🌺</span></div>
+                            <div style="margin-top: 8px;">
+                                จำนวน: <strong>1 ชิ้น</strong><br>
+                                ราคา: <strong>฿1,200/ชิ้น</strong><br>
+                                วันที่: 6 ต.ค. 2024
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <div class="price-row">
+                                <span class="price-label">ประเภท:</span>
+                                <span class="price-value">มัดจำ 50%</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">ชำระแล้ว:</span>
+                                <span class="price-value">฿600</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">คงเหลือ:</span>
+                                <span class="price-value">฿600</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span class="price-label">รวม:</span>
+                                <span class="price-value">฿1,200</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-partial"> ชำระ 50%</span>
+                        </td>
+                        <td class="address-cell">
+                            <div class="address-name">สมศรี รักดี</div>
+                            456 ถนนพระราม 4 แขวงสุริยวงศ์<br>
+                            เขตบางรัก กรุงเทพฯ 10500<br>
+                            โทร: 082-345-6789
+                        </td>
+                    </tr>
+
+                    <!-- ลูกค้าคนที่ 3 -->
+                    <tr>
+                        <td>3</td>
+                        <td class="customer-cell">
+                            มานะ ขยัน
+                            <span class="customer-id">CUST003</span>
+                        </td>
+                        <td>
+                            <div class="contact-info">
+                                <span class="contact-item">📞 083-456-7890</span>
+                                <span class="contact-item">📧 mana@email.com</span>
+                                <span class="contact-item">💬 @mana789</span>
+                            </div>
+                        </td>
+                        <td class="order-cell">
+                            <div class="order-number">PO003</div>
+                            <div class="product-name">ตุ๊กตาจากญี่ปุ่น - Limited Edition</div>
+                            <div><span class="variant-badge">แบบ B - ชินจูกุ 🌸</span></div>
+                            <div style="margin-top: 8px;">
+                                จำนวน: <strong>1 ชิ้น</strong><br>
+                                ราคา: <strong>฿1,200/ชิ้น</strong><br>
+                                วันที่: 7 ต.ค. 2024
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <div class="price-row">
+                                <span class="price-label">ประเภท:</span>
+                                <span class="price-value">มัดจำ 50%</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">ชำระแล้ว:</span>
+                                <span class="price-value">฿600</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">คงเหลือ:</span>
+                                <span class="price-value">฿600</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span class="price-label">รวม:</span>
+                                <span class="price-value">฿1,200</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-partial">ชำระ 50%</span>
+                        </td>
+                        <td class="address-cell">
+                            <div class="address-name">มานะ ขยัน</div>
+                            789 ถนนลาดพร้าว แขวงจอมพล<br>
+                            เขตจตุจักร กรุงเทพฯ 10900<br>
+                            โทร: 083-456-7890
+                        </td>
+                    </tr>
+
+                    <!-- ลูกค้าคนที่ 4 -->
+                    <tr>
+                        <td>4</td>
+                        <td class="customer-cell">
+                            มานี สวยงาม
+                            <span class="customer-id">CUST004</span>
+                        </td>
+                        <td>
+                            <div class="contact-info">
+                                <span class="contact-item">📞 084-567-8901</span>
+                                <span class="contact-item">📧 mani@email.com</span>
+                                <span class="contact-item">💬 @mani012</span>
+                            </div>
+                        </td>
+                        <td class="order-cell">
+                            <div class="order-number">PO004</div>
+                            <div class="product-name">เสื้อยืด Concert Tour 2024</div>
+                            <div><span class="variant-badge">ไซส์ M 👕</span></div>
+                            <div style="margin-top: 8px;">
+                                จำนวน: <strong>2 ชิ้น</strong><br>
+                                ราคา: <strong>฿890/ชิ้น</strong><br>
+                                วันที่: 20 ก.ย. 2024
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <div class="price-row">
+                                <span class="price-label">ประเภท:</span>
+                                <span class="price-value">เต็มจำนวน</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">ชำระแล้ว:</span>
+                                <span class="price-value">฿1,780</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">คงเหลือ:</span>
+                                <span class="price-value">฿0</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span class="price-label">รวม:</span>
+                                <span class="price-value">฿1,780</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-paid">ชำระครบแล้ว</span>
+                        </td>
+                        <td class="address-cell">
+                            <div class="address-name">มานี สวยงาม</div>
+                            321 ถนนรัชดาภิเษก แขวงห้วยขวาง<br>
+                            เขตห้วยขวาง กรุงเทพฯ 10310<br>
+                            โทร: 084-567-8901
+                        </td>
+                    </tr>
+
+                    <!-- ลูกค้าคนที่ 5 -->
+                    <tr>
+                        <td>5</td>
+                        <td class="customer-cell">
+                            ประทีป มีความสุข
+                            <span class="customer-id">CUST005</span>
+                        </td>
+                        <td>
+                            <div class="contact-info">
+                                <span class="contact-item">📞 085-678-9012</span>
+                                <span class="contact-item">📧 prateep@email.com</span>
+                                <span class="contact-item">💬 @prateep345</span>
+                            </div>
+                        </td>
+                        <td class="order-cell">
+                            <div class="order-number">PO005</div>
+                            <div class="product-name">กระเป๋าผ้า Eco-Friendly</div>
+                            <div><span class="variant-badge">สีดำ ⚫</span></div>
+                            <div style="margin-top: 8px;">
+                                จำนวน: <strong>1 ชิ้น</strong><br>
+                                ราคา: <strong>฿450/ชิ้น</strong><br>
+                                วันที่: 15 ส.ค. 2024
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <div class="price-row">
+                                <span class="price-label">ประเภท:</span>
+                                <span class="price-value">มัดจำ 50%</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">ชำระแล้ว:</span>
+                                <span class="price-value">฿225</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">คงเหลือ:</span>
+                                <span class="price-value">฿225</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span class="price-label">รวม:</span>
+                                <span class="price-value">฿450</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-partial">ชำระ 50%</span>
+                        </td>
+                        <td class="address-cell">
+                            <div class="address-name">ประทีป มีความสุข</div>
+                            555 ถนนเพชรบุรี แขวงพญาไท<br>
+                            เขตราชเทวี กรุงเทพฯ 10400<br>
+                            โทร: 085-678-9012
+                        </td>
+                    </tr>
+
+                    <!-- ลูกค้าคนที่ 6 -->
+                    <tr>
+                        <td>6</td>
+                        <td class="customer-cell">
+                            วิชัย สุขสันต์
+                            <span class="customer-id">CUST006</span>
+                        </td>
+                        <td>
+                            <div class="contact-info">
+                                <span class="contact-item">📞 086-789-0123</span>
+                                <span class="contact-item">📧 vichai@email.com</span>
+                                <span class="contact-item">💬 @vichai678</span>
+                            </div>
+                        </td>
+                        <td class="order-cell">
+                            <div class="order-number">PO007</div>
+                            <div class="product-name">ตุ๊กตาจากญี่ปุ่น - Limited Edition</div>
+                            <div><span class="variant-badge">แบบ E - อากิ 🍁</span></div>
+                            <div style="margin-top: 8px;">
+                                จำนวน: <strong>3 ชิ้น</strong><br>
+                                ราคา: <strong>฿1,200/ชิ้น</strong><br>
+                                วันที่: 8 ต.ค. 2024
+                            </div>
+                        </td>
+                        <td class="price-cell">
+                            <div class="price-row">
+                                <span class="price-label">ประเภท:</span>
+                                <span class="price-value">มัดจำ 50%</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">ชำระแล้ว:</span>
+                                <span class="price-value">฿0</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price-label">คงเหลือ:</span>
+                                <span class="price-value">฿3,600</span>
+                            </div>
+                            <div class="price-row price-total">
+                                <span class="price-label">รวม:</span>
+                                <span class="price-value">฿3,600</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-pending"> รอชำระเงิน</span>
+                        </td>
+                        <td class="address-cell">
+                            <div class="address-name">วิชัย สุขสันต์</div>
+                            99 ถนนศรีนครินทร์ แขวงหนองบอน<br>
+                            เขตประเวศ กรุงเทพฯ 10250<br>
+                            โทร: 086-789-0123
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+<script src="Orderlist.js"></script>
+</body>
+</html>

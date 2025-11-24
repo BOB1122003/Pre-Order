@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Profile Management</title>
+    <link rel="stylesheet" href="customer.css"> </head>
+<body>
+
+ <div class="container">
+        <div class="header">
+            <h1>ข้อมูลลูกค้า</h1>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="ค้นหาลูกค้า (ชื่อ, อีเมล, เบอร์โทร)" id="searchInput">
+                <span class="search-icon">🔍</span>
+            </div>
+            <select class="filter-select" id="statusFilter">
+                <option value="all">สถานะทั้งหมด</option>
+                <option value="active">ใช้งาน</option>
+                <option value="inactive">ไม่ใช้งาน</option>
+                <option value="new">ใหม่</option>
+            </select>
+            <select class="filter-select" id="sortFilter">
+                <option value="name">เรียงตามชื่อ</option>
+                <option value="date">วันที่สมัคร</option>
+                <option value="status">สถานะ</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ลูกค้า</th>
+                        <th>ข้อมูลติดต่อหลัก</th>
+                        <th>ที่อยู่</th>
+                        <th>ช่องทางติดต่อ</th>
+                        <th>สถานะ</th>
+                        <th>การจัดการ</th>
+                    </tr>
+                </thead>
+                <tbody id="customersTableBody">
+                    <!-- ข้อมูลจะถูกเพิ่มด้วย JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination" id="pagination">
+            <!-- Pagination จะถูกสร้างด้วย JavaScript -->
+        </div>
+    </div>
+
+    <!-- Customer Detail Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">ข้อมูลลูกค้า</h2>
+                <span class="close" onclick="closeModal('customerModal')">&times;</span>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchModalTab('info')">ข้อมูลทั่วไป</button>
+                <button class="modal-tab" onclick="switchModalTab('addresses')">จัดการที่อยู่</button>
+                <button class="modal-tab" onclick="switchModalTab('contacts')">จัดการการติดต่อ</button>
+            </div>
+
+            <div id="info-tab" class="tab-content active">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">ชื่อจริง</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoFirstName">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">นามสกุล</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoLastName">-</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">อีเมล</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoEmail">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">เบอร์โทร</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoPhone">-</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">วันเกิด</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoBirthdate">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">เพศ</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoGender">-</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">สถานะ</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoStatus">-</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">วันที่สมัคร</label>
+                        <div class="form-input" style="background: #f8f9fa;" id="infoJoinDate">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="addresses-tab" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>จัดการที่อยู่</h3>
+                    <button class="btn btn-primary" onclick="openAddressForm()">เพิ่มที่อยู่</button>
+                </div>
+                <div id="addressesList" class="addresses-list">
+                    <!-- Addresses will be populated here -->
+                </div>
+
+                <div id="addressForm" style="display: none; margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <h4 id="addressFormTitle">เพิ่มที่อยู่ใหม่</h4>
+                    <form id="addressFormElement">
+                        <div class="form-group">
+                            <label class="form-label">ประเภทที่อยู่</label>
+                            <select class="form-select" id="addressType" required>
+                                <option value="default">ที่อยู่หลัก</option>
+                                <option value="shipping">ที่อยู่จัดส่ง</option>
+                                <option value="billing">ที่อยู่เรียกเก็บเงิน</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ที่อยู่</label>
+                            <textarea class="form-textarea" id="addressLine" placeholder="บ้านเลขที่, ซอย, ถนน..." required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">เขต/อำเภอ</label>
+                                <input type="text" class="form-input" id="district" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">จังหวัด</label>
+                                <input type="text" class="form-input" id="province" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">รหัสไปรษณีย์</label>
+                                <input type="text" class="form-input" id="postalCode" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ประเทศ</label>
+                                <input type="text" class="form-input" id="country" value="ประเทศไทย" required>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button type="submit" class="btn btn-success">บันทึก</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeAddressForm()">ยกเลิก</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="contacts-tab" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>จัดการการติดต่อ</h3>
+                    <button class="btn btn-primary" onclick="openContactForm()">เพิ่มช่องทางติดต่อ</button>
+                </div>
+                <div id="contactsList" class="contacts-list">
+                    <!-- Contacts will be populated here -->
+                </div>
+
+                <div id="contactForm" style="display: none; margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <h4 id="contactFormTitle">เพิ่มช่องทางติดต่อใหม่</h4>
+                    <form id="contactFormElement">
+                        <div class="form-group">
+                            <label class="form-label">ประเภทการติดต่อ</label>
+                            <select class="form-select" id="contactType" required>
+                                <option value="phone">โทรศัพท์</option>
+                                <option value="email">อีเมล</option>
+                                <option value="line">Line ID</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="whatsapp">WhatsApp</option>
+                                <option value="telegram">Telegram</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ข้อมูลการติดต่อ</label>
+                            <input type="text" class="form-input" id="contactValue" placeholder="เช่น 081-234-5678 หรือ user@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">หมายเหตุ (ไม่บังคับ)</label>
+                            <textarea class="form-textarea" id="contactNotes" placeholder="เช่น เบอร์ฉุกเฉิน, อีเมลงาน, ฯลฯ"></textarea>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button type="submit" class="btn btn-success">บันทึก</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeContactForm()">ยกเลิก</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="customer.js"></script> </body>
+</html>

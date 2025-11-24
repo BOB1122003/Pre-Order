@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> หน้าหลัก-ผู้ดูแลระบบ</title>
+    <link rel="stylesheet" href="stock.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>PreOrder</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="stock.html" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>หน้าหลัก</span>
+                </a>
+                <a href="Product.html" class="nav-item" data-page="products">
+                    <i class="fas fa-box"></i>
+                    <span>รายการสินค้า</span>
+                </a>
+                <a href="addproduct.html" class="nav-item" data-page="addproduct">
+                    <i class="fas fa-plus"></i>
+                    <span>เพิ่มสินค้า</span>
+                </a>
+                 <a href="Orderlist.html" class="nav-item" data-page="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>คำสั่งซื้อ</span>
+                </a>
+                <a href="return.html" class="nav-item" data-page="return">
+                    <i class="fas fa-undo-alt"></i>
+                    <span>คืนสินค้า</span>
+                </a>
+                 <a href="payment.html" class="nav-item" data-page="payment">
+                    <i class="fas fa-baht-sign"></i> 
+                    <span>ตรวจสอบเงิน</span>
+                </a>
+                <a href="report.html" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>รายงาน</span>
+                </a>
+                <a href="customer.html" class="nav-item" data-page="customer">
+                    <i class="fas fa-users"></i>  
+                    <span>ลูกค้า</span>
+                <a href="review.html" class="nav-item" data-page="reviews">
+                    <i class="fas fa-star"></i>
+                    <span>รีวิว</span>
+                </a>
+                <a href="Notification.html" class="nav-item" data-page="Notification">
+                    <i class="fas fa-bell"></i> 
+                    <span>แจ้งเตือน</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-nav">
+                <div class="nav-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">หน้าหลัก</h1>
+                </div>
+                  
+                <div class="nav-center">
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="ค้นหาสินค้า รหัสสินค้า หรือชื่อลูกค้า...">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    
+                    <div class="user-menu">
+                       
+                        <span class="user-name">ผู้ดูแลระบบ</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <section class="content-area">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>สินค้าทั้งหมด</h3>
+                            <p class="stat-number">1,245</p>
+                            <span class="stat-change positive">+12% จากเดือนที่แล้ว</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>พรีออเดอร์</h3>
+                            <p class="stat-number">89</p>
+                            <span class="stat-change positive">+25% จากเดือนที่แล้ว</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>คำสั่งซื้อวันนี้</h3>
+                            <p class="stat-number">156</p>
+                            <span class="stat-change negative">-5% จากเมื่อวาน</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>ยอดขายเดือนนี้</h3>
+                            <p class="stat-number">฿125,450</p>
+                            <span class="stat-change positive">+18% จากเดือนที่แล้ว</span>
+                        </div>
+                    </div>
+                </div>
+
+         
+                
+
+                <!-- Product List -->
+                <div class="product-section">
+                    <div class="section-header">
+                        <h2>รายการสินค้า</h2>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">ทั้งหมด</button>
+                            <button class="filter-tab" data-filter="available">พร้อมจำหน่าย</button>
+                            <button class="filter-tab" data-filter="preorder">พรีออเดอร์</button>
+                            <button class="filter-tab" data-filter="out-of-stock">สินค้าหมด</button>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="product-table-container">
+                        <table class="product-table">
+                            <thead>
+                                <tr>
+                                    <th>สินค้า</th>
+                                    <th>รหัส</th>
+                                    <th>ชื่อสินค้า</th>
+                                    <th>ราคา</th>
+                                    <th>จำนวน</th>
+                                    <th>หมวดหมู่</th>
+                                    <th>สถานะ</th>
+                                    
+                            </thead>
+                            <tbody id="productTableBody">
+                                <tr>
+                                    <td>
+                                        <div class="product-image">
+                                            <img src="https://via.placeholder.com/60x60" alt="เสื้อยืดสีดำ">
+                                        </div>
+                                    </td>
+                                    <td class="product-code">PRD001</td>
+                                    <td class="product-name">เสื้อยืดสีดำ Premium Cotton</td>
+                                    <td class="product-price">฿250</td>
+                                    <td class="product-stock">150</td>
+                                    <td><span class="category-tag">เสื้อผ้า</span></td>
+                                    <td><span class="status-badge available">พร้อมจำหน่าย</span></td>
+                                    <td>
+                                        
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-image">
+                                            <img src="https://via.placeholder.com/60x60" alt="กางเกงยีนส์">
+                                        </div>
+                                    </td>
+                                    <td class="product-code">PRD002</td>
+                                    <td class="product-name">กางเกงยีนส์ Slim Fit</td>
+                                    <td class="product-price">฿590</td>
+                                    <td class="product-stock">85</td>
+                                    <td><span class="category-tag">กางเกง</span></td>
+                                    <td><span class="status-badge available">พร้อมจำหน่าย</span></td>
+                                    <td>
+                                        
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-image">
+                                            <img src="https://via.placeholder.com/60x60" alt="ตุ๊กตา">
+                                        </div>
+                                    </td>
+                                    <td class="product-code">PRD003</td>
+                                    <td class="product-name">ตุ๊กตาหมี Limited Edition</td>
+                                    <td class="product-price">฿1,590</td>
+                                    <td class="product-stock">20</td>
+                                    <td><span class="category-tag">ของเล่น</span></td>
+                                    <td><span class="status-badge preorder">พรีออเดอร์</span></td>
+                                    <td>
+                                       
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="stock.js"></script>
+</body>
+</html>

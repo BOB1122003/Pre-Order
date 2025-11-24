@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการสินค้า - ระบบพรีออเดอร์</title>
+     <link rel="stylesheet" href="Product.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+ <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>รายการสินค้า</h1>
+            </div>
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" placeholder="ค้นหาพรีออเดอร์..." id="search-input"/>
+                    <button id="search-button">🔍</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="page-title">
+            <h2>รายการสินค้า</h2>
+            <p>จัดการและติดตามพรีออเดอร์ทั้งหมดในระบบ</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" style="color: #667eea;" id="total-preorders">0</div>
+                <div class="stat-label">พรีออเดอร์ทั้งหมด</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #10b981;" id="active-preorders">0</div>
+                <div class="stat-label">กำลังเปิดรับ</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #3b82f6;" id="upcoming-preorders">0</div>
+                <div class="stat-label">กำลังจะเปิด</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #ef4444;" id="expired-preorders">0</div>
+                <div class="stat-label">หมดเขตแล้ว</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #f59e0b;" id="total-orders">0</div>
+                <div class="stat-label">ยอดออเดอร์รวม</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="filter-section">
+                <select class="filter-select" id="status-filter">
+                    <option value="">ทุกสถานะ</option>
+                    <option value="กำลังเปิดรับ">กำลังเปิดรับ</option>
+                    <option value="กำลังจะเปิด">กำลังจะเปิด</option>
+                    <option value="หมดเขตแล้ว">หมดเขตแล้ว</option>
+                </select>
+                
+                <select class="filter-select" id="payment-filter">
+                    <option value="">ทุกประเภทการชำระ</option>
+                    <option value="มัดจำ 50%">มัดจำ 50%</option>
+                    <option value="ชำระเต็มจำนวน">ชำระเต็มจำนวน</option>
+                    <option value="กำหนดเอง">กำหนดเอง</option>
+                </select>
+                
+                <input type="date" class="date-input" id="date-filter">
+                
+                <button class="btn btn-primary" id="reset-filters">🔄 รีเซ็ตตัวกรอง</button>
+            </div>
+            
+            <div class="export-section">
+                <button class="btn btn-success" id="export-btn">📊 ส่งออก Excel</button>
+                <button class="btn btn-primary" id="refresh-btn">🔄 รีเฟรช</button>
+            </div>
+        </div>
+
+        <div class="preorder-container">
+            <div class="preorder-header">
+                <div>ชื่อสินค้า</div>
+                <div>ระยะเวลา</div>
+                <div>ลูกค้า</div>
+                <div>เป้าหมาย</div>
+                <div>ความคืบหน้า</div>
+                <div>ราคา</div>
+                <div>Variants</div>
+                <div>การชำระ</div>
+                <div>สถานะ</div>
+                <div>จัดการ</div>
+            </div>
+            <div id="preorder-list"></div>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับแก้ไขพรีออเดอร์ -->
+    <div id="preorder-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✏️ แก้ไขพรีออเดอร์</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div id="preorder-details" class="preorder-details"></div>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับส่งแจ้งเตือนลูกค้า -->
+    <div id="notify-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📢 ส่งแจ้งเตือนลูกค้า</h3>
+                <span class="close-notify">&times;</span>
+            </div>
+            <div id="notify-content" class="notify-content"></div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="Product.js"></script>
+</body>
+</html>

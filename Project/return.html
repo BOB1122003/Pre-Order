@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การคืนสินค้า - ระบบพรีออเดอร์</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="return.css">
+</head>
+<body>
+  <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-info">
+                    <h1>การคืนสินค้า</h1>
+                    <p>จัดการคำขอคืนสินค้าจากลูกค้า</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-download"></i> ส่งออกรายงาน
+                    </button>
+                    <button class="btn btn-secondary" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> รีเฟรช
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon yellow">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">รอดำเนินการ</p>
+                    <p class="stat-number" id="pending-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">กำลังดำเนินการ</p>
+                    <p class="stat-number" id="processing-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">อนุมัติแล้ว</p>
+                    <p class="stat-number" id="approved-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">ไม่อนุมัติ</p>
+                    <p class="stat-number" id="rejected-count">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="ค้นหาด้วยรหัส, ชื่อลูกค้า หรือสินค้า...">
+            </div>
+            <select id="status-filter" class="status-select">
+                <option value="all">สถานะทั้งหมด</option>
+                <option value="pending">รอดำเนินการ</option>
+                <option value="processing">กำลังดำเนินการ</option>
+                <option value="approved">อนุมัติแล้ว</option>
+                <option value="rejected">ไม่อนุมัติ</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table class="returns-table">
+                <thead>
+                    <tr>
+                        <th>รหัสคืนสินค้า</th>
+                        <th>ลูกค้า</th>
+                        <th>สินค้า</th>
+                        <th>เหตุผล</th>
+                        <th>จำนวนเงิน</th>
+                        <th>สถานะ</th>
+                        <th>วันที่</th>
+                        <th>การดำเนินการ</th>
+                    </tr>
+                </thead>
+                <tbody id="returns-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">รายละเอียดคำขอคืนสินค้า</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <div class="info-card">
+                        <h4>ข้อมูลลูกค้า</h4>
+                        <div class="info-content" id="customer-info"></div>
+                    </div>
+                    <div class="info-card">
+                        <h4>ข้อมูลคำสั่งซื้อ</h4>
+                        <div class="info-content" id="order-info"></div>
+                    </div>
+                    <div class="info-card">
+                        <h4>ข้อมูลสินค้า</h4>
+                        <div class="info-content" id="product-info"></div>
+                    </div>
+                    <div class="info-card">
+                        <h4>เหตุผลการคืนสินค้า</h4>
+                        <div class="info-content" id="return-info"></div>
+                    </div>
+                </div>
+
+                <div class="images-section" id="images-section">
+                    <h4>รูปภาพหลักฐาน</h4>
+                    <div class="images-grid" id="images-grid"></div>
+                </div>
+
+                <div class="notes-section">
+                    <label>หมายเหตุจากแอดมิน</label>
+                    <textarea id="admin-notes" placeholder="เพิ่มหมายเหตุ..."></textarea>
+                </div>
+
+                <div class="modal-actions" id="modal-actions"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close"><i class="fas fa-times"></i></button>
+        <img class="lightbox-image" id="lightbox-image" src="">
+    </div>
+    <script src="return.js"></script>
+</body>
+</html>

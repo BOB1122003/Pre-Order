@@ -1,0 +1,193 @@
+/* กำหนดค่าตัวแปรสีใน :root สำหรับใช้ซ้ำ */
+:root {
+    --primary-color: #6191ea; /* สีน้ำเงินจาก gradient */
+    --accent-color: #ffc107; 
+    --text-color: #333;
+    --border-color: #ddd;
+    --active-border-color: #407dbdf5;
+}
+
+/* ... โค้ด CSS เดิม (รวมถึงส่วน header) ... */
+
+/* ปรับ profile-page-container เพื่อครอบเนื้อหาหลัก */
+.profile-page-container {
+    max-width: 1000px; /* ขยายความกว้างเพื่อรองรับตาราง */
+    margin: 20px auto;
+    padding: 0 15px;
+}
+body {
+    font-family: 'Kanit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* เปลี่ยนพื้นหลังให้ดูนุ่มนวลและไม่ฉูดฉาดเกินไป */
+    background: #f7f3f9; 
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+.profile-page-container {
+    max-width: 900px; /* จำกัดความกว้างให้เนื้อหาไม่กระจายมากไป */
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* =================================== */
+/* ===== ส่วนของ Header (ปรับสี) ===== */
+/* =================================== */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* เปลี่ยนสี Header ให้ดูหรูหราขึ้น */
+    background: linear-gradient(135deg, #e07bdd 0%, #6191ea 100%);
+    padding: 1rem 3rem;
+    box-sizing: border-box;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.site-logo {
+    width: 60px; /* ปรับขนาดให้เล็กลงเล็กน้อย */
+    height: auto;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    transition: transform 0.3s ease;
+}
+
+.navbar ul {
+    list-style-type: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 100%;
+    height: 3px;
+    /* เปลี่ยนสีแถบ hover */
+    background: var(--accent-color); 
+    border-radius: 2px 2px 0 0;
+    transition: transform 0.3s ease;
+}
+
+.navbar a:hover {
+    color: var(--accent-color);
+}
+
+.navbar a:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+/* ----------------------------- */
+/* ===== สไตล์ Tabs และตาราง ===== */
+/* ----------------------------- */
+
+.tabs-container {
+    margin-top: 50px;
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* เพิ่มเงาให้ดูมีมิติ */
+}
+
+.tabs-nav {
+    display: flex;
+    justify-content: flex-start;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 25px;
+}
+
+.tab-button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 20px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    position: relative;
+    text-transform: uppercase;
+}
+
+.tab-button:hover:not(.active) {
+    color: var(--primary-color);
+}
+
+.tab-button.active {
+    color: var(--active-border-color);
+}
+
+/* แถบสีด้านล่างสำหรับ Tab ที่ Active */
+.tab-button::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; /* วางไว้เหนือเส้นแบ่ง */
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--active-border-color);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.tab-button.active::after {
+    transform: scaleX(1);
+}
+
+/* สไตล์ตารางภายใน Tabs */
+.tabs-container table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border-color); 
+    border-radius: 8px; /* ขอบโค้งให้ตาราง */
+    overflow: hidden; /* ซ่อนขอบที่ยื่นออกมาเมื่อมี border-radius */
+}
+
+.tabs-container th {
+    background-color: #f0f0ff; /* สีอ่อนๆ ที่ดูดี */
+    color: var(--text-color);
+    height: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.tabs-container td {
+    height: 50px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+}
+
+.tabs-container tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* สลับสีแถว */
+}
+
+.tabs-container tr:hover {
+    background-color: #4285f4; /* สีน้ำเงินของ Google */
+    color: white;
+    cursor: pointer;
+}
